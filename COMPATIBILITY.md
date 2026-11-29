@@ -4,7 +4,7 @@
 `dsh-subagent-codex-next`. «Заявленная совместимость» (`engines.dsh`, peer
 ranges) — это диапазон, а не доказательство; доказательства перечислены ниже.
 
-Обновлено: 2026-11-19, после live-e2e на нативном DSH-инструменте.
+Обновлено: 2026-11-29, после live-turn с `reasoningEffort: high` и проверки инструментов `dsh.4`.
 
 ## Проверенные окружения
 
@@ -66,7 +66,7 @@ acceptance-логика JSON-RPC-адаптера не меняется (инв�
 провайдер без `model` продолжает жить по `~/.codex/config.toml`
 (`model = "gpt-6-luna"`). Есть также `gpt-5.6-*` и `gpt-5.5` (вне матрицы).
 
-Проверено probe'ом (no-turn, `thread/start` echo, тот же payload `0.166.0`):
+Проверено probe'ами и live-вызовами (тот же payload `0.166.0`):
 
 | Уровень | Что проверялось | Результат |
 |---|---|---|
@@ -76,7 +76,8 @@ acceptance-логика JSON-RPC-адаптера не меняется (инв�
 | `thread/start` echo | `gpt-6-luna` × `medium`, `high`, `max` | ✅ совпали |
 | Каталог | `scripts/probe-model-catalog.mjs` на `0.166.0` | ✅ 10 моделей, матрица выше |
 | Негативный контроль | `gpt-6-luna` × `ultra` и × `bogus` | ⚠️ echo принимает оба значения — echo не валидирует поддержку; смотрите каталог |
-| Live-turn с усилием | реальный turn с `reasoningEffort: high` | ⏳ не прогонялся (нужен live-профиль с dsh.4) |
+| Live-turn с усилием | `gpt-6.1-sol` × `reasoningEffort: high`, прямой probe `dsh.4` | ✅ `EFFORT-HIGH-OK`, reported `gpt-6.1-sol/high` |
+| Live-инструменты в профиле | `subagent_codex` и `subagent_codex_sol` после установки `dsh.4` | ✅ оба вернули ответ; конфигурация провайдеров профиля — `high` |
 
 **Важно:** `thread/start` возвращает запрошенное значение даже для
 неподдерживаемого усилия, поэтому плагинная сверка ловит только рассинхрон
