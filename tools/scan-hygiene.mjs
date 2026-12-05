@@ -10,7 +10,7 @@
 // Exit code 0 = clean; 1 = findings printed.
 
 import { execFileSync } from 'node:child_process'
-import { readFileSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -21,6 +21,7 @@ const MAX_BYTES = 2 * 1024 * 1024
 // Binary formats are skipped; every other tracked file (including `.env`,
 // extensionless configs, and dotfiles) is scanned as text.
 const BINARY_EXT = /\.(png|jpe?g|gif|webp|ico|bmp|tiff?|pdf|zip|gz|tgz|tar|rar|7z|exe|dll|node|wasm|woff2?|ttf|otf|eot|mp[34]|webm|ogg|wav|db|sqlite|asar)$/i
+const LOCAL_ONLY_CAPTURE = /^(?:spikes\/protocol\/(?:logs|results)|packages\/[^/]+\/scripts\/(?:logs|results))\//
 
 function variants(value) {
   if (!value || value.length < 6) return []
@@ -64,8 +65,14 @@ function trackedFiles() {
 const findings = []
 for (const relative of trackedFiles()) {
   if (relative === 'tools/scan-hygiene.mjs') continue
-  if (BINARY_EXT.test(relative)) continue
   const absolute = join(ROOT, relative)
+  if (LOCAL_ONLY_CAPTURE.test(relative)) {
+    if (existsSync(absolute)) {
+      findings.push({ kind: 'tracked local capture', file: relative, line: 1, sample: 'generated probe output' })
+    }
+    continue
+  }
+  if (BINARY_EXT.test(relative)) continue
   let buffer
   try {
     if (statSync(absolute).size > MAX_BYTES) continue
