@@ -72,7 +72,7 @@ const CODEX_PACKAGE_BIN = resolve(dirname(codexPackageJsonPath), codexPackageMan
 | `resolve('@openai/codex/package.json')` из `.../dsh-subagent-codex/lib/index.js` | `...\profile-copy\node_modules\@openai\codex\package.json` |
 | version | **0.166.0** |
 | bin | `...\node_modules\@openai\codex\bin\codex.js` |
-| `node bin/codex.js --version` | **`codex-cli 0.166.0`** |
+| Версия CLI из `package.json` (без запуска wrapper) | **`codex-cli 0.166.0`** |
 | платформенный пакет | `@openai/codex@0.166.0-win32-x64` (`name` в манифесте — `@openai/codex`), `vendor\x86_64-pc-windows-msvc\bin\codex.exe` присутствует |
 | stale 0.153.4 в `node_modules/.pnpm` | нет (`stale: []`), плагин не имеет вложенного `node_modules`, резолв идёт в hoisted-корень |
 | `pnpm why @openai/codex` | только `@openai/codex@0.166.0` (+ платформенные 0.166.0-*), ни одного 0.153.4 |
@@ -93,7 +93,7 @@ WARN  The "pnpm" field in package.json is no longer read by pnpm.
       The following keys were ignored: "pnpm.overrides".
 ```
 
-Резолвинг из плагина после `pnpm install`: **0.153.4**, `node bin/codex.js --version` → **`codex-cli 0.153.4`**; в lockfile остались оба дерева (0.153.4 и 0.166.0), `overrides:`-блока нет. Логи: `logs/install-B.log`, `logs/verify-B.log`.
+Резолвинг из плагина после `pnpm install`: **0.153.4**, версия из манифеста — **`codex-cli 0.153.4`**; в lockfile остались оба дерева (0.153.4 и 0.166.0), `overrides:`-блока нет. Логи: `logs/install-B.log`, `logs/verify-B.log`.
 
 **Вывод: единственное рабочее место для override на pnpm 11 — `pnpm-workspace.yaml`. package.json вариант неприменим в принципе.**
 
@@ -142,6 +142,6 @@ overrides:
 ## 9. Артефакты
 
 - `research/override/profile-copy/` — изолированная копия профиля в финальном **рабочем** состоянии (variant A): `pnpm-workspace.yaml` с `overrides`, перегенерированный `pnpm-lock.yaml` (0.153.4 = 0 вхождений), исходники в `*.orig.*`. `node_modules` после проверки удалён (воспроизводится командой из п.1 за ~5 с).
-- `research/override/verify-resolve.mjs` — верификатор резолвинга из плагина (+ `--version`, платформенный пакет, stale-поиск).
+- `research/override/verify-resolve.mjs` — metadata-only верификатор резолвинга из плагина (версия из манифеста, платформенный пакет, stale-поиск); wrapper из проверяемого дерева не запускается.
 - `research/override/logs/` — `install-A-final.log`, `install-B.log`, `verify-A-final.log`, `verify-B.log`.
 - Живой профиль `<DSH_PROFILE_DIR>`, `~/.codex` и установленные пакеты **не изменялись** (только чтение).

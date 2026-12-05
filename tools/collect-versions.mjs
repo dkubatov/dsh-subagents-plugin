@@ -7,15 +7,15 @@
 //   node tools/collect-versions.mjs [--out research/versions-<label>.json] [--label <label>]
 //
 // Reads the installed DSH app/runtime, the profile's package graph, the upstream
-// Codex pin, the fork version, and the Codex CLI payload versions found on disk.
+// Codex pin, the fork version, and manifest/PE version metadata found on disk.
 // Read-only: extracts two small files from app.asar into memory.
 
 import { createRequire } from 'node:module'
-import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, mkdirSync, statSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { readPeProductVersion } from './read-pe-version.mjs'
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
 const requireHere = createRequire(import.meta.url)
@@ -57,14 +57,11 @@ function extractAsarJson(innerPath) {
   return JSON.parse(buf.toString('utf8'))
 }
 
-function codexVersion(argv, cwd) {
-  const out = execFileSync(argv[0], argv.slice(1), {
-    cwd,
-    encoding: 'utf8',
-    timeout: 30_000,
-    windowsHide: true,
-  })
-  return out.trim()
+function formatCodexCliVersion(version) {
+  if (typeof version !== 'string' || version.length === 0) {
+    throw new Error('Codex version metadata is missing')
+  }
+  return version.startsWith('codex-cli ') ? version : `codex-cli ${version}`
 }
 
 const appVersion = DSH_APP_DIR
@@ -89,11 +86,8 @@ const installedCodex = safe(() => {
   return { name: pkg.name, version: pkg.version }
 })
 
-const codexCli = safe(() => codexVersion([
-  process.execPath,
-  join(PROFILE_DIR, 'node_modules', '@openai', 'codex', 'bin', 'codex.js'),
-  '--version',
-], PROFILE_DIR))
+// Inspected trees are metadata inputs. Never execute their wrappers or binaries.
+const codexCli = safe(() => formatCodexCliVersion(installedCodex.version))
 
 const appCodex = safe(() => {
   const binRoot = join(process.env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local'), 'OpenAI', 'Codex', 'bin')
@@ -104,7 +98,7 @@ const appCodex = safe(() => {
     .filter(path => existsSync(path))
   if (builds.length === 0) return { error: 'no codex.exe found' }
   const newest = builds.sort((a, b) => statSync(b).size - statSync(a).size)[0]
-  return { path: '<CODEX_CLI_PATH>', version: codexVersion([newest, '--version'], ROOT) }
+  return { path: '<CODEX_CLI_PATH>', version: formatCodexCliVersion(readPeProductVersion(newest)) }
 })
 
 const forkPkg = safe(() => readJson(join(FORK_DIR, 'package.json')))
