@@ -6,7 +6,8 @@
 //   node spikes/protocol/probe.mjs --binary 0.166.0 --mode approve-for-me --no-turn   # handshake only
 //
 // Every run writes raw JSONL frames to spikes/protocol/logs/<slug>.jsonl and a
-// summary to spikes/protocol/results/<slug>.json.
+// summary to spikes/protocol/results/<slug>.json. Both directories are local
+// only and gitignored because app-server payloads can contain live metadata.
 
 import { BINARIES, LOG_DIR, RESULT_DIR, runProbe, verdictLine } from "./wire.mjs";
 import { mkdirSync } from "node:fs";

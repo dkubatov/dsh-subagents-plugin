@@ -29,15 +29,15 @@ Harness (`wire.mjs`) — точная реимплементация `CodexAppSe
 | 5 | wait notification `turn/completed` | принять только `completed/interrupted/failed`, разобрать `turn.error.codexErrorInfo`, выбрать текст: `final_answer` → `partial_answer` → фаза `null` |
 | 6 | server→client requests | отвечать как плагин: approval → `{decision}` из `availableDecisions` (cancel→decline), permissions → `{permissions:{},scope:"turn"}`, userInput → `{answers:{}}`, elicitation → `{action:"decline",...}`; на неизвестный метод — JSON-RPC error −32603 и провал (как в плагине) |
 
-Транспорт — построчный JSON-RPC 2.0 (`{jsonrpc:"2.0", id:"req_<uuid>", method, params}`), как `JsonRpcLineTransport` из `@deepseek-ai/dsh-sdk-protocol`. Все входящие/исходящие кадры логируются в `logs/*.jsonl`; env и auth не логируются.
+Транспорт — построчный JSON-RPC 2.0 (`{jsonrpc:"2.0", id:"req_<uuid>", method, params}`), как `JsonRpcLineTransport` из `@deepseek-ai/dsh-sdk-protocol`. Полные входящие/исходящие кадры и result-payload сохраняются только локально в gitignored-каталогах `logs/` и `results/`: они могут содержать метаданные машины, аккаунта и интеграций. В репозитории остаётся только нормализованная сводка ниже.
 
 Бинари (все уже были на диске, ничего не скачивалось):
 
 | id | запуск | версия |
 |---|---|---|
-| `app-0.169.0-alpha.11.1` | `%LOCALAPPDATA%\OpenAI\Codex\bin\22fc0d1de88fa0c1\codex.exe app-server --stdio` | `codex-cli 0.169.0-alpha.11.1` |
-| `0.166.0` | `node %USERPROFILE%\.dsh\profiles\desktop\node_modules\dsh-codex-subtask-cli\bin\codex.js app-server --stdio` (пакет с `name:"@openai/codex"`, `version:"0.166.0"`) | `codex-cli 0.166.0` |
-| `plugin-0.153.4` | `node %USERPROFILE%\.dsh\profiles\desktop\node_modules\@openai\codex\bin\codex.js app-server --stdio` — пин плагина (`dependencies.@openai/codex = "0.153.4"`) | `codex-cli 0.153.4` |
+| `app-0.169.0-alpha.11.1` | `<CODEX_CLI_PATH> app-server --stdio` | `codex-cli 0.169.0-alpha.11.1` |
+| `0.166.0` | `node <DSH_PROFILE_DIR>\node_modules\dsh-codex-subtask-cli\bin\codex.js app-server --stdio` (пакет с `name:"@openai/codex"`, `version:"0.166.0"`) | `codex-cli 0.166.0` |
+| `plugin-0.153.4` | `node <DSH_PROFILE_DIR>\node_modules\@openai\codex\bin\codex.js app-server --stdio` — пин плагина (`dependencies.@openai/codex = "0.153.4"`) | `codex-cli 0.153.4` |
 
 У всех трёх `initialize`-ответ содержит `codexHome: <HOME>\.codex` → тестировался один и тот же аккаунт/конфиг, что у плагина.
 
@@ -85,17 +85,14 @@ cwd `spikes/protocol/tmp/probe`. 8 вызовов модели (7 кандида
 
 Во всех успешных прогонах: `initialize.ok=true`, `threadStart.ephemeral=true`, `thread.id` получен,
 `turn/completed` со `status:"completed"`, фаза сообщения `final_answer`, `outputText:"OK"`.
-Полные данные: [results/matrix.json](results/matrix.json), по одному summary на прогон в `results/matrix-*.json`, raw JSONL в `logs/matrix-*.jsonl`.
+Таблица — нормализованное публичное доказательство: сырые JSONL и полные summary остаются локальными, поскольку ответы app-server содержат идентификаторы и контекст живого окружения.
 
 ## 4. Негативный контроль: плагинный 0.153.4 воспроизводит баг
 
-`logs/matrix-plugin-0.153.4-gpt-6-luna.jsonl`, `results/matrix-plugin-0.153.4-gpt-6-luna.json`
-(та же wire-последовательность, тот же аккаунт, тот же cwd):
+(та же wire-последовательность и тот же нормализованный тестовый контекст):
 
 ```json
-{"status":"failed",
- "error":{"message":"{\"type\":\"error\",\"status\":400,\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The 'gpt-6-luna' model is not supported when using Codex with a ChatGPT account.\",\"code\":\"model_not_found\"}}",
-          "codexErrorInfo":"other","additionalDetails":null,"misalignment":null}}
+{"outcome":"turn-failed","turnStatus":"failed","httpStatus":400,"errorCode":"model_not_found"}
 ```
 
 Т.е. handshake и thread/start на 0.153.4 проходят, а turn падает на HTTP 400 `model_not_found` — ровно
@@ -124,7 +121,7 @@ cwd `spikes/protocol/tmp/probe`. 8 вызовов модели (7 кандида
 ```
 
 `thread/start` ответ: обязательные поля одинаковые (`id`, `environments`, `extra`, `sessionId`, …),
-`thread.ephemeral` присутствует и **required**, `true` во всех прогонах. Подробности: [results/drift-summary.json](results/drift-summary.json).
+`thread.ephemeral` присутствует и **required**, `true` во всех прогонах. Нормализованные результаты приведены в таблице; полные ответы `thread/start` остаются локальными.
 
 Server→client requests в этих прогонах не возникали (промпт без инструментов); но набор их схем
 не изменился — см. ниже.
@@ -182,10 +179,8 @@ Server→client requests в этих прогонах не возникали (�
 
 - 8 попыток turn'а (лимит задачи ~8): 7 успешных крошечных ответов + 1 контрольный вызов, упавший на 400 до генерации.
 - Полный handshake+thread/start: 0.6–3 с (0.169/0.153), у 0.166 первый запуск ~14 с (холодный старт), далее ~2–6 с.
-- Крошечный turn: 5–12 с; единственный выброс 27.7 с — первый turn 0.166 (cold start, `mcpServer/startupStatus/updated` ×10).
-- Замечание вне протокола: все билды на `thread/start` поднимают MCP-серверы из пользовательского `config.toml`
-  и шлют `mcpServer/startupStatus/updated` (в тестах `yandex_telemost` падал с HTTP 403 Forbidden — не блокирует turn,
-  плагин эти notifications игнорирует). Это часть cold-start latency, а не дрейф wire.
+- Крошечный turn: 5–12 с; единственный выброс 27.7 с — первый turn 0.166 при холодном старте.
+- Замечание вне протокола: уведомления о запуске настроенных локальных интеграций влияли на cold-start latency, но не блокировали turn. Имена интеграций, тексты ошибок и корреляционные идентификаторы намеренно не сохраняются в публичной сводке.
 
 ## 8. Ограничения спайка
 
@@ -206,7 +201,7 @@ Server→client requests в этих прогонах не возникали (�
    - Стабильный релиз из npm-линейки, воспроизводим на любой машине (в отличие от desktop-бинаря), `bin.codex` и путь `node <pkg>/bin/codex.js app-server --stdio` сохраняются.
    - Модели `gpt-6-luna`, `gpt-6.1-sol`, `gpt-6.1-terra` работают, `gpt-5.6-sol` — контроль работает.
 2. **Экспериментальный fallback: desktop-бинарь `0.169.0-alpha.11.1`** (тоже полностью совместим и принимает все gpt-6.x).
-   Не рекомендуется как пин: alpha, платформенно-зависимый path в `%LOCALAPPDATA%`, не npm-зависимость, невоспроизводим.
+   Не рекомендуется как пин: alpha, платформенно-зависимый `<CODEX_CLI_PATH>`, не npm-зависимость, невоспроизводим.
 3. **`0.153.4` нельзя оставлять** — именно он даёт `400 model_not_found` на gpt-6.x.
 4. **`0.170.0` (latest)** — кандидат на следующий шаг, если форк хочет latest: прогнать `npm pack/install @openai/codex@0.170.0` и `run-matrix.mjs` (матрица займёт ~1–2 мин, ~8 крошечных вызовов). Пока данных нет — не пинить.
 5. Опционально в форке: пробрасывать `turn.error.message` (сырой JSON HTTP-ошибки) в диагностику
@@ -216,12 +211,12 @@ Server→client requests в этих прогонах не возникали (�
 
 | файл | назначение |
 |---|---|
-| [wire.mjs](wire.mjs) | точная реимплементация wire-слоя плагина + транспорт + raw-логирование |
+| [wire.mjs](wire.mjs) | точная реимплементация wire-слоя плагина + транспорт + локальное raw-логирование |
 | [probe.mjs](probe.mjs) | один прогон: `--binary --model [--mode] [--no-turn]` |
 | [run-matrix.mjs](run-matrix.mjs) | матрица бинарь × модель + негативный контроль 0.153.4 |
 | [drift.mjs](drift.mjs) | initialize + thread/start во всех permission-mode (0 токенов) |
 | [schema-diff.mjs](schema-diff.mjs) | дифф JSON Schema версий: методы, required-поля, capabilities, фазы |
 | [schema/](schema/) | сгенерированные `generate-json-schema --experimental` бандлы для 3 версий |
-| [logs/](logs/) | raw JSONL кадров (in/out/server-request), без env/токенов |
-| [results/](results/) | `matrix.json`, `drift-summary.json`, summary каждого прогона |
+| `logs/` | локальные raw JSONL кадров (in/out/server-request); gitignored, не для публикации |
+| `results/` | локальные полные summary прогонов; gitignored, не для публикации |
 | [tmp/probe/](tmp/probe/) | рабочий каталог turn'ов |

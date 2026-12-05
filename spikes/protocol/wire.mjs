@@ -7,7 +7,8 @@
 // with exactly the requests/notifications the plugin sends, so we can measure
 // whether a newer Codex build still accepts that wire sequence.
 //
-// No environment is logged; only JSON-RPC frames (plus a redacted stderr tail).
+// Raw JSON-RPC frames and result payloads can contain live machine/account
+// metadata. They are written only to gitignored local diagnostic directories.
 
 import { spawn } from "node:child_process";
 import { createWriteStream, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
@@ -310,6 +311,9 @@ export async function runProbe(options) {
 
   const binary = BINARIES[binaryId];
   if (!binary) throw new Error(`unknown binary id ${JSON.stringify(binaryId)}`);
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(slug)) {
+    throw new Error("invalid probe slug: use 1-128 letters, digits, dots, underscores, or hyphens");
+  }
   mkdirSync(LOG_DIR, { recursive: true });
   mkdirSync(RESULT_DIR, { recursive: true });
   mkdirSync(TMP_DIR, { recursive: true });
@@ -339,7 +343,8 @@ export async function runProbe(options) {
     stderrTail: undefined,
   };
 
-  // Transcript: raw JSONL, one object per frame, no env/auth material.
+  // Local-only transcript: raw JSONL may contain live metadata even though the
+  // child environment itself is not logged. The logs directory is gitignored.
   const logPath = join(LOG_DIR, `${slug}.jsonl`);
   const logStream = createWriteStream(logPath, { flags: "w" });
   const transcript = (dir, message) => {
