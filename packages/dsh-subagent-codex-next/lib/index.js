@@ -6,6 +6,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { brandString } from "@deepseek-ai/dsh-brand";
+import { errorMessage } from "@deepseek-ai/dsh-error";
 import { JsonRpcLineTransport } from "@deepseek-ai/dsh-sdk-protocol";
 //#region lib/types/wire.js
 /**
@@ -108,7 +109,7 @@ function thrown$1(value) {
 	return value instanceof Error ? value : new Error(String(value));
 }
 function abortError(signal) {
-	return signal.reason instanceof Error ? signal.reason : /* @__PURE__ */ new Error(`subagent-codex: app-server request aborted: ${String(signal.reason)}`);
+	return signal.reason instanceof Error ? signal.reason : /* @__PURE__ */ new Error(`subagent-codex: app-server request aborted: ${errorMessage(signal.reason)}`);
 }
 async function raceAbort(pending, signal) {
 	if (signal.aborted) {
@@ -654,7 +655,7 @@ async function disposeCodexChild(wire, child) {
 	}, () => {});
 	try {
 		child.stdin?.end();
-	} catch {}
+	} catch (_stdinAlreadyClosed) {}
 	child.terminate();
 	try {
 		await child.waitForExit();
@@ -706,7 +707,7 @@ async function startCodexRun(request, spec) {
 		const bytes = typeof chunk === "string" ? Buffer.from(chunk) : chunk;
 		try {
 			writeFileSync(process.stderr.fd, bytes);
-		} catch {}
+		} catch (_hostStderrWriteFailed) {}
 	};
 	const onStderrError = () => {};
 	child.stderr?.on("data", onStderr);
@@ -821,7 +822,7 @@ async function startCodexRun(request, spec) {
 				const endedBeforeTerminal = wire.endedBeforeTerminal();
 				if (endedBeforeTerminal && processFailureFacts === void 0 && !runAbort.signal.aborted) try {
 					if (await child.waitForExit(AbortSignal.timeout(Math.ceil(spec.disposeGraceMs)))) await child.done;
-				} catch {}
+				} catch (_exitObservationFailed) {}
 				const facts = error instanceof CodexRunFailure ? error.facts : endedBeforeTerminal && processFailureFacts !== void 0 ? processFailureFacts : withProcessOutcome(wire.collectFailure());
 				recordFailureDiagnostic(facts);
 				throw error instanceof CodexRunFailure ? error : new CodexRunFailure(facts, thrown(error));

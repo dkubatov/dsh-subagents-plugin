@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-24",
+  "channels": {
+    "latest": {
+      "dsh": "0.3.0-rc.4",
+      "plugin": null,
+      "status": "not-yet-supported",
+      "note": "DSH latest is newer than the published fork (0.2.2-rc.5-dsh.4). Compatibility work is tracked on the next branch and released when a host build is verified."
+    },
+    "next": {
+      "dsh": "0.3.0-rc.5",
+      "plugin": "0.3.0-rc.5-dsh.1",
+      "status": "candidate",
+      "note": "next branch targets DSH next; handshake and isolated DSH 0.3.0-rc.5 web boot are verified. Live model turn is still required before npm publication."
+    },
+    "published": {
+      "dsh": "0.2.2-rc.5",
+      "plugin": "0.2.2-rc.5-dsh.4",
+      "status": "published",
+      "note": "Last published artifact; targets DSH 0.2.2-rc.5."
+    }
+  },
+  "codex": "0.166.0",
+  "tracked": {
+    "dsh": {
+      "package": "@deepseek-ai/dsh",
+      "distTags": {
+        "latest": "0.3.0-rc.4",
+        "next": "0.3.0-rc.5",
+        "alpha": "0.4.0-alpha.1"
+      }
+    },
+    "upstreamPlugin": {
+      "package": "@deepseek-ai/dsh-subagent-codex",
+      "distTags": {
+        "latest": "0.0.1-rc.1",
+        "next": "0.3.0-rc.5",
+        "alpha": "0.4.0-alpha.1"
+      }
+    }
+  }
+}

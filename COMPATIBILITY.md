@@ -4,7 +4,38 @@
 `dsh-subagent-codex-next`. «Заявленная совместимость» (`engines.dsh`, peer
 ranges) — это диапазон, а не доказательство; доказательства перечислены ниже.
 
-Обновлено: 2026-11-29, после live-turn с `reasoningEffort: high` и проверки инструментов `dsh.4`.
+Обновлено: 2026-12-24 (ветка `next`); историческая матрица DSH 0.2.2-rc.5 — от 2026-11-29.
+
+## Ветка `next`: DSH 0.3.0-rc.5 (2026-12-24)
+
+> Статус: **кандидат**, не опубликован в npm. Машиночитаемая матрица —
+> [`compatibility.json`](compatibility.json); watcher — `tools/check-upstream-releases.mjs`,
+> ежедневный запуск в 10:00 MSK через DSH schedule.
+
+Цель ветки — быть на один шаг впереди `latest`: DSH `0.3.0-rc.5` (`next`) при
+`latest` `0.3.0-rc.4`. Текущий кандидат: `0.3.0-rc.5-dsh.1`, Codex `0.166.0`.
+
+| Проверка | Окружение | Результат |
+|---|---|---|
+| Зависимости пакета | `npm install` в `packages/dsh-subagent-codex-next` | ✅ peers `0.3.0-rc.5`, Cordis `4.2.1`, `@deepseek-ai/dsh-error` и Codex `0.166.0` ставятся |
+| Handshake без модели | `probe-app-server.mjs --no-turn` | ✅ `outcome=handshake-only`, reported `gpt-6.1-sol/(native)` |
+| Композиция Host-строк | изолированный DSH `0.3.0-rc.5`, профиль `test`, tarball установлен через `dsh plugin` | ✅ `subagent-codex-next` и `tool-subagent-codex-next` присутствуют в `--dump-config` |
+| Загрузка Host-приложения | изолированный DSH `0.3.0-rc.5`, `web` профиль на свободном порту | ✅ сервер стартовал; ошибок плагина в выводе нет |
+| Live-модельный turn на DSH 0.3 | — | ⏳ не выполнялся (для этого нужен live-профиль с авторизацией) |
+| Публикация npm/GitHub Release | — | ⏳ не выполнялась; сначала live-тест и ревью |
+
+Ограничения кандидата:
+
+- peers exact `0.3.0-rc.5`, поэтому артефакт **не заявляет** совместимость с
+  `latest` `0.3.0-rc.4`; это отдельный хост-билд и отдельная проверка.
+- Официальный плагин `0.3.0-rc.5`/`0.4.0-alpha.1` по-прежнему пинит
+  `@openai/codex@0.153.4`; порт сохраняет наш Codex `0.166.0` и
+  `reasoningEffort`.
+- `lib/index.js` обновлён вместе с upstream-правками 0.3 (`dsh-error`,
+  `errorMessage`, teardown/`waitForExit`); наш JSON-RPC адаптер остаётся
+  upstream-совместимым.
+
+## Историческая матрица: DSH 0.2.2-rc.5
 
 ## Проверенные окружения
 
