@@ -19,11 +19,11 @@
 > выше относится к dsh.3 и остаётся историей; релиз dsh.4 — после merge и
 > положительного независимого ревью.
 
-> **Обновление 2026-12-24 (ветка `next`):** начат порт форка на DSH
-> `0.3.0-rc.5` (`next`). Кандидат — `0.3.0-rc.5-dsh.1`; проверены handshake и
-> загрузка в изолированном DSH 0.3.0-rc.5. Live-модельный turn и публикация
-> ещё не выполнены. Матрица и watcher описаны в
-> [compatibility.json](compatibility.json), [COMPATIBILITY.md](COMPATIBILITY.md);
+> **Обновление 2026-12-25 (ветка `next`):** кандидат `0.3.0-rc.5-dsh.2`
+> поддерживает DSH `latest` `0.3.0-rc.4` и `next` `0.3.0-rc.5` (engines/peers
+> `>=0.3.0-rc.4 <=0.3.0-rc.5`). Проверены handshake и загрузка в изолированных
+> DSH rc.4/rc.5. Live-модельный turn и публикация ещё не выполнены. Матрица и
+> watcher — [compatibility.json](compatibility.json), [COMPATIBILITY.md](COMPATIBILITY.md);
 > watcher запускается ежедневно в 10:00 MSK через DSH schedule.
 
 ---

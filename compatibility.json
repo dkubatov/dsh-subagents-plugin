@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "channels": {
     "latest": {
       "dsh": "0.3.0-rc.4",
-      "plugin": null,
-      "status": "not-yet-supported",
-      "note": "DSH latest is newer than the published fork (0.2.2-rc.5-dsh.4). Compatibility work is tracked on the next branch and released when a host build is verified."
+      "plugin": "0.3.0-rc.5-dsh.2",
+      "status": "candidate",
+      "note": "The same candidate supports DSH latest 0.3.0-rc.4 and next 0.3.0-rc.5 via engines/peer range >=0.3.0-rc.4 <=0.3.0-rc.5. Live model turn still required before publication."
     },
     "next": {
       "dsh": "0.3.0-rc.5",
-      "plugin": "0.3.0-rc.5-dsh.1",
+      "plugin": "0.3.0-rc.5-dsh.2",
       "status": "candidate",
-      "note": "next branch targets DSH next; handshake and isolated DSH 0.3.0-rc.5 web boot are verified. Live model turn is still required before npm publication."
+      "note": "The same candidate supports DSH latest 0.3.0-rc.4 and next 0.3.0-rc.5 via engines/peer range >=0.3.0-rc.4 <=0.3.0-rc.5. Live model turn still required before publication."
     },
     "published": {
       "dsh": "0.2.2-rc.5",

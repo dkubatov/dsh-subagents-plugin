@@ -1,7 +1,7 @@
 {
   "name": "dsh-subagent-codex-next",
-  "description": "Fork of @deepseek-ai/dsh-subagent-codex for DeepSeek Harness 0.3.0-rc.5: modern Codex payload (gpt-6.x), configurable executable, reasoning effort, probe tooling",
-  "version": "0.3.0-rc.5-dsh.1",
+  "description": "Fork of @deepseek-ai/dsh-subagent-codex for DeepSeek Harness 0.3.0-rc.4/0.3.0-rc.5: modern Codex payload (gpt-6.x), configurable executable, reasoning effort, probe tooling",
+  "version": "0.3.0-rc.5-dsh.2",
   "publishConfig": {
     "access": "public"
   },
@@ -37,21 +37,21 @@
     }
   },
   "engines": {
-    "dsh": ">=0.3.0-rc.5 <0.3.1-0"
+    "dsh": ">=0.3.0-rc.4 <=0.3.0-rc.5"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.2.1",
-    "@deepseek-ai/dsh-error": "0.3.0-rc.5",
-    "@deepseek-ai/dsh-llm": "0.3.0-rc.5",
-    "@deepseek-ai/dsh-session": "0.3.0-rc.5",
-    "@deepseek-ai/dsh-subagent": "0.3.0-rc.5",
-    "@deepseek-ai/dsh-subprocess": "0.3.0-rc.5",
-    "@deepseek-ai/dsh-timeout": "0.3.0-rc.5"
+    "@deepseek-ai/dsh-error": ">=0.3.0-rc.4 <=0.3.0-rc.5",
+    "@deepseek-ai/dsh-llm": ">=0.3.0-rc.4 <=0.3.0-rc.5",
+    "@deepseek-ai/dsh-session": ">=0.3.0-rc.4 <=0.3.0-rc.5",
+    "@deepseek-ai/dsh-subagent": ">=0.3.0-rc.4 <=0.3.0-rc.5",
+    "@deepseek-ai/dsh-subprocess": ">=0.3.0-rc.4 <=0.3.0-rc.5",
+    "@deepseek-ai/dsh-timeout": ">=0.3.0-rc.4 <=0.3.0-rc.5"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "0.3.0-rc.5",
-    "@deepseek-ai/dsh-sdk-protocol": "0.3.0-rc.5",
-    "@deepseek-ai/dsh-tool-subagent": "0.3.0-rc.5",
+    "@deepseek-ai/dsh-brand": ">=0.3.0-rc.4 <=0.3.0-rc.5",
+    "@deepseek-ai/dsh-sdk-protocol": ">=0.3.0-rc.4 <=0.3.0-rc.5",
+    "@deepseek-ai/dsh-tool-subagent": ">=0.3.0-rc.4 <=0.3.0-rc.5",
     "@deepseek-ai/schemastery": "~3.20.1",
     "@openai/codex": "0.166.0"
   },

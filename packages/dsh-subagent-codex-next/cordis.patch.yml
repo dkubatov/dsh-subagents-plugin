@@ -1,10 +1,10 @@
 # Fork profile layer: registers the Codex provider and the base delegation tool
 # as Host rows (same shape as upstream).
 #
-# This branch targets DSH 0.3.0-rc.5. Keep the profile's
-# `@deepseek-ai/dsh-tool-subagent` resolution on 0.3.0-rc.5 so these Host
-# tool rows mount; remove stale incompatible upstream Codex plugins first
-# (see README / COMPATIBILITY.md).
+# This branch targets DSH 0.3.0-rc.4 (latest) and 0.3.0-rc.5 (next). Keep the
+# profile's `@deepseek-ai/dsh-tool-subagent` resolution on 0.3.0-rc.4/rc.5 so
+# these Host tool rows mount; remove stale incompatible upstream Codex plugins
+# first (see README / COMPATIBILITY.md).
 - insert:
     - id: subagent-codex-next
       name: 'dsh-subagent-codex-next'

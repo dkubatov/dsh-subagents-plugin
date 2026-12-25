@@ -25,11 +25,12 @@ There is no upstream fix in any published plugin version (`lib/index.js` is
 byte-identical and the pin stays `0.153.4`), so this repository contains a fork
 with the verified Codex `0.166.0` payload and the research proving compatibility.
 
-### Next branch (DSH 0.3.0-rc.5)
+### Next branch (DSH latest 0.3.0-rc.4 and next 0.3.0-rc.5)
 
-The `next` branch prepares the fork for DSH `0.3.0-rc.5` (`next` channel):
-package version `0.3.0-rc.5-dsh.1`, Codex `0.166.0`. It is a **candidate**, not
-yet published; the last published release remains `0.2.2-rc.5-dsh.4` for DSH
+The `next` branch prepares the fork for **both** DSH `0.3.0-rc.4` (`latest`)
+and `0.3.0-rc.5` (`next`): package version `0.3.0-rc.5-dsh.2`, Codex
+`0.166.0`, engines/peers `>=0.3.0-rc.4 <=0.3.0-rc.5`. It is a **candidate**,
+not yet published; the last published release remains `0.2.2-rc.5-dsh.4` for DSH
 `0.2.2-rc.5`. See [compatibility.json](compatibility.json) for the machine-readable
 matrix and [COMPATIBILITY.md](COMPATIBILITY.md) for evidence.
 
