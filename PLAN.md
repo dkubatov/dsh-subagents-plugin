@@ -22,7 +22,7 @@
 > **Обновление 2026-12-25 (ветка `next`):** кандидат `0.3.0-rc.5-dsh.2`
 > поддерживает DSH `latest` `0.3.0-rc.4` и `next` `0.3.0-rc.5` (engines/peers
 > `>=0.3.0-rc.4 <=0.3.0-rc.5`). Проверены handshake и загрузка в изолированных
-> DSH rc.4/rc.5. Live-модельный turn и публикация ещё не выполнены. Матрица и
+> DSH rc.4/rc.5; live-модельный turn выполнен на DSH rc.4 (`LIVE-OK`). Публикация ещё не выполнена. Матрица и
 > watcher — [compatibility.json](compatibility.json), [COMPATIBILITY.md](COMPATIBILITY.md);
 > watcher запускается ежедневно в 10:00 MSK через DSH schedule.
 
