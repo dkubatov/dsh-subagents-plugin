@@ -1,6 +1,14 @@
 # dsh-subagent-codex-next
 
-Форк `@deepseek-ai/dsh-subagent-codex@0.2.2-rc.5` для DeepSeek Harness (DSH) 0.2.2-rc.5.
+Форк `@deepseek-ai/dsh-subagent-codex@0.3.0-rc.5` для DeepSeek Harness (DSH) 0.3.0-rc.4 (`latest`) и 0.3.0-rc.5 (`next`).
+
+> **Ветка `next` (кандидат, ещё не опубликован в npm).** Версия
+> `0.3.0-rc.5-dsh.2` поддерживает DSH `latest` `0.3.0-rc.4` и `next`
+> `0.3.0-rc.5` (engines/peers `0.3.0-rc.4 || 0.3.0-rc.5`). Проверены:
+> handshake с Codex `0.166.0` и загрузка композиции в изолированных DSH
+> `0.3.0-rc.4`/`0.3.0-rc.5`; live-инструмент профиля на DSH `0.3.0-rc.4` вернул `LIVE-OK`, но был перенаправлен профилем на `codex-subscription-subagent`; live-turn через собственный провайдер форка ещё не выполнялся.
+> Последний опубликованный релиз для DSH `0.2.2-rc.5` —
+> `0.2.2-rc.5-dsh.4` (ветка `main`).
 Один и тот же провайдер одноразовых Codex-субагентов (`subagent_codex`) поверх
 официального `codex app-server --stdio`, но с современным Codex-payload и
 настраиваемым исполняемым файлом.
@@ -32,7 +40,7 @@ master GitHub-репозитория — тоже.
 | 1 | `dependencies.@openai/codex`: `0.153.4` → **`0.166.0`** (exact pin) | `package.json` |
 | 2 | Новые необязательные опции экземпляра провайдера: `codexPackage`, `codexBin`, `command`, `reasoningEffort` | `src/run.ts`, `src/index.ts`, `lib/index.js` |
 | 3 | Пакет называется `dsh-subagent-codex-next`; `name`-экспорт и id строк слоя получили суффикс `-next`, чтобы жить рядом с upstream | `package.json`, `cordis.patch.yml`, `lib/index.js` |
-| 4 | Пакет привязан к хосту: deps/peers — exact `0.2.2-rc.5`, `engines.dsh: >=0.2.2-rc.5 <0.2.3-0` | `package.json` |
+| 4 | Пакет поддерживает DSH `0.3.0-rc.4` и `0.3.0-rc.5`: deps/peers/engines — `0.3.0-rc.4 || 0.3.0-rc.5` (ветка `next`) | `package.json` |
 | 5 | Добавлены интеграционные probe'ы `scripts/probe-app-server.mjs` и `scripts/probe-model-catalog.mjs` | `scripts/` |
 | 6 | В репозиторий положен TypeScript-исходник upstream (rc.5) с теми же правками; `lib/index.js` — собранный артефакт | `src/`, `lib/` |
 
@@ -154,6 +162,25 @@ app-server с конфигурацией и пишет в лог провайд�
 `env` уже позволяет передать `CODEX_HOME` и прочие переменные дочернего
 процесса.
 
+## Установка кандидата `next`
+
+Ветка `next` рассчитана на DSH `0.3.0-rc.4` (`latest`) и `0.3.0-rc.5` (`next`) и пока не имеет GitHub Release/npm
+артефакта. Для проверки в изолированном профиле:
+
+```bash
+cd packages/dsh-subagent-codex-next
+npm pack --pack-destination .artifacts
+dsh plugin --profile <isolated-profile> add .artifacts/dsh-subagent-codex-next-0.3.0-rc.5-dsh.2.tgz
+```
+
+Перед установкой убедитесь, что в профиле нет старого несовместимого
+upstream-плагина Codex: `@deepseek-ai/dsh-tool-subagent` должен резолвиться
+в `0.3.0-rc.4`/`0.3.0-rc.5`. Установка в живой профиль и публикация — только после
+live-проверки и независимого ревью.
+
+Ниже описана установка **опубликованного** артефакта `0.2.2-rc.5-dsh.4` для
+DSH `0.2.2-rc.5`; она остаётся актуальной для ветки `main`/последнего релиза.
+
 ## Установка в профиль DSH
 
 > **DSH 0.2.2-rc.5: важное предусловие.** В профиле не должно
@@ -170,9 +197,10 @@ app-server с конфигурацией и пишет в лог провайд�
 Профиль: `C:\Users\<you>\.dsh\profiles\desktop`. Форк ставится как
 **отдельный bundle вместо прежнего upstream** (не оставляйте рядом rc.1).
 
-> **Версия хоста.** Артефакт `0.2.2-rc.5-dsh.4` привязан к DSH **0.2.2-rc.5**
-> (deps/peers exact). Для DSH `0.2.2-rc.1` остаётся предыдущий релиз
-> [`v0.2.2-rc.1-dsh.1`](https://github.com/dkubatov/dsh-subagents-plugin/releases/tag/v0.2.2-rc.1-dsh.1).
+> **Версия хоста.** В ветке `next` артефакт `0.3.0-rc.5-dsh.2` поддерживает
+> DSH **0.3.0-rc.4** (`latest`) и **0.3.0-rc.5** (`next`) через диапазон
+> engines/peers `0.3.0-rc.4 || 0.3.0-rc.5`. Опубликованный артефакт
+> `0.2.2-rc.5-dsh.4` остаётся для DSH **0.2.2-rc.5**.
 
 ### 0. Готовый tarball из GitHub Release (рекомендуется)
 

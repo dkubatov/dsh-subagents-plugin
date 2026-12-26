@@ -9,7 +9,7 @@
 import type { ContentBlock } from '@deepseek-ai/dsh-llm';
 import { type SubagentRun, type SubagentStartRequest, type SubagentStopReason } from '@deepseek-ai/dsh-subagent';
 import type { SubprocessHandle, SubprocessSpawnSpec } from '@deepseek-ai/dsh-subprocess';
-import { CodexAppServerWire } from './wire.ts';
+import { CodexAppServerWire, type CodexStartedFacts } from './wire.ts';
 /** Default POSIX grace between subprocess termination tiers. */
 export declare const DEFAULT_DISPOSE_GRACE_MS = 3000;
 /** Profile-selectable non-interactive Codex permission mode. */
@@ -51,6 +51,10 @@ export interface CodexRunSpec {
     readonly codexBin?: string;
     /** Complete argv, already including `app-server --stdio`; wins over codexBin. */
     readonly command?: readonly string[];
+    /** Native Codex reasoning effort passed as config.model_reasoning_effort. */
+    readonly reasoningEffort?: string;
+    /** Optional diagnostic callback after thread/start returns observed configuration. */
+    readonly onStarted?: (facts: CodexStartedFacts) => void;
     /** Shared subprocess service spawn operation. */
     readonly spawn: (spec: SubprocessSpawnSpec) => SubprocessHandle;
     /** Diagnostic sink for a post-publication error flattened into a result. */

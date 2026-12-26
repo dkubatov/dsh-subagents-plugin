@@ -34,6 +34,8 @@ export interface Config {
     codexBin?: string;
     /** Complete argv, already including `app-server --stdio`; wins over codexBin. */
     command?: string[];
+    /** Native Codex reasoning effort passed as config.model_reasoning_effort. */
+    reasoningEffort?: string;
 }
 export declare const Config: z<Config>;
 /**

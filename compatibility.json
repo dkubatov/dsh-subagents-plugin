@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-26",
+  "channels": {
+    "latest": {
+      "dsh": "0.3.0-rc.4",
+      "plugin": "0.3.0-rc.5-dsh.2",
+      "status": "candidate",
+      "note": "One candidate supports DSH latest 0.3.0-rc.4 and next 0.3.0-rc.5 via engines/peer range 0.3.0-rc.4 || 0.3.0-rc.5. The live profile tool call on rc.4 used the profile retarget to codex-subscription-subagent; the fork provider itself had no live model turn."
+    },
+    "next": {
+      "dsh": "0.3.0-rc.5",
+      "plugin": "0.3.0-rc.5-dsh.2",
+      "status": "candidate",
+      "note": "One candidate supports DSH latest 0.3.0-rc.4 and next 0.3.0-rc.5 via engines/peer range 0.3.0-rc.4 || 0.3.0-rc.5. The live profile tool call on rc.4 used the profile retarget to codex-subscription-subagent; the fork provider itself had no live model turn."
+    },
+    "published": {
+      "dsh": "0.2.2-rc.5",
+      "plugin": "0.2.2-rc.5-dsh.4",
+      "status": "published",
+      "note": "Last published artifact; targets DSH 0.2.2-rc.5."
+    }
+  },
+  "codex": "0.166.0",
+  "tracked": {
+    "dsh": {
+      "package": "@deepseek-ai/dsh",
+      "distTags": {
+        "latest": "0.3.0-rc.4",
+        "next": "0.3.0-rc.5",
+        "alpha": "0.4.0-alpha.2"
+      }
+    },
+    "upstreamPlugin": {
+      "package": "@deepseek-ai/dsh-subagent-codex",
+      "distTags": {
+        "latest": "0.0.1-rc.1",
+        "next": "0.3.0-rc.5",
+        "alpha": "0.4.0-alpha.2"
+      }
+    }
+  }
+}
