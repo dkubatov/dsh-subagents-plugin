@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "channels": {
     "latest": {
       "dsh": "0.3.0-rc.4",
       "plugin": "0.3.0-rc.5-dsh.2",
       "status": "candidate",
-      "note": "The same candidate supports DSH latest 0.3.0-rc.4 and next 0.3.0-rc.5 via engines/peer range >=0.3.0-rc.4 <=0.3.0-rc.5. Live model turn still required before publication."
+      "note": "One candidate supports DSH latest 0.3.0-rc.4 and next 0.3.0-rc.5 via engines/peer range 0.3.0-rc.4 || 0.3.0-rc.5. The live profile tool call on rc.4 used the profile retarget to codex-subscription-subagent; the fork provider itself had no live model turn."
     },
     "next": {
       "dsh": "0.3.0-rc.5",
       "plugin": "0.3.0-rc.5-dsh.2",
       "status": "candidate",
-      "note": "The same candidate supports DSH latest 0.3.0-rc.4 and next 0.3.0-rc.5 via engines/peer range >=0.3.0-rc.4 <=0.3.0-rc.5. Live model turn still required before publication."
+      "note": "One candidate supports DSH latest 0.3.0-rc.4 and next 0.3.0-rc.5 via engines/peer range 0.3.0-rc.4 || 0.3.0-rc.5. The live profile tool call on rc.4 used the profile retarget to codex-subscription-subagent; the fork provider itself had no live model turn."
     },
     "published": {
       "dsh": "0.2.2-rc.5",
@@ -28,7 +28,7 @@
       "distTags": {
         "latest": "0.3.0-rc.4",
         "next": "0.3.0-rc.5",
-        "alpha": "0.4.0-alpha.1"
+        "alpha": "0.4.0-alpha.2"
       }
     },
     "upstreamPlugin": {
@@ -36,7 +36,7 @@
       "distTags": {
         "latest": "0.0.1-rc.1",
         "next": "0.3.0-rc.5",
-        "alpha": "0.4.0-alpha.1"
+        "alpha": "0.4.0-alpha.2"
       }
     }
   }

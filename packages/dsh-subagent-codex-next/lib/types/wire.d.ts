@@ -10,6 +10,12 @@ import type { Readable, Writable } from 'node:stream';
 import type { ContentBlock } from '@deepseek-ai/dsh-llm';
 import type { SubagentResult } from '@deepseek-ai/dsh-subagent';
 import type { CodexPermissionMode } from './run.ts';
+/** Observed model/effort facts returned by thread/start. */
+export interface CodexStartedFacts {
+    readonly model?: string;
+    readonly modelProvider?: string;
+    readonly reasoningEffort?: string;
+}
 /** Product facts owned by the Codex wire after publication. */
 export interface CodexWireFailureFacts {
     readonly stage: 'turn-start' | 'turn';
@@ -44,7 +50,7 @@ export declare class CodexAppServerWire {
     private inputEnded;
     private terminalObserved;
     private closed;
-    constructor(input: Readable, output: Writable, permissionMode: CodexPermissionMode, model?: string | undefined);
+    constructor(input: Readable, output: Writable, permissionMode: CodexPermissionMode, model?: string | undefined, reasoningEffort?: string | undefined);
     /** Start reading app-server frames. */
     start(): void;
     /**
@@ -62,7 +68,7 @@ export declare class CodexAppServerWire {
      * @param cwd - selected child working directory.
      * @param signal - unpublished-start cancellation.
      */
-    startThread(cwd: string, signal: AbortSignal): Promise<void>;
+    startThread(cwd: string, signal: AbortSignal): Promise<CodexStartedFacts>;
     /**
      * Submit the one text-only task and wait for this thread/turn's authoritative
      * terminal notification.

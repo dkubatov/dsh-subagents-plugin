@@ -23,13 +23,16 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i]
     if (arg === '--json') options.json = true
-    else if (arg === '--report') options.report = argv[++i]
-    else if (arg === '--matrix') options.matrix = argv[++i]
+    else if (arg === '--report' || arg === '--matrix') {
+      const value = argv[i + 1]
+      if (value === undefined || value.startsWith('--')) throw new Error(`${arg} requires a path`)
+      i += 1
+      if (arg === '--report') options.report = value
+      else options.matrix = value
+    }
     else if (arg === '--help' || arg === '-h') options.help = true
     else throw new Error(`Unknown argument: ${arg}`)
   }
-  if (options.report === undefined && argv.includes('--report')) throw new Error('--report requires a path')
-  if (options.matrix === undefined && argv.includes('--matrix')) throw new Error('--matrix requires a path')
   return options
 }
 
@@ -44,7 +47,7 @@ async function readPackument(name) {
   })
   if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`)
   const body = await response.json()
-  if (typeof body !== 'object' || body === null || typeof body['dist-tags'] !== 'object') {
+  if (typeof body !== 'object' || body === null || typeof body['dist-tags'] !== 'object' || body['dist-tags'] === null || Array.isArray(body['dist-tags'])) {
     throw new Error(`${name}: response has no dist-tags`)
   }
   return body

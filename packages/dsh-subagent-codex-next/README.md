@@ -4,9 +4,9 @@
 
 > **Ветка `next` (кандидат, ещё не опубликован в npm).** Версия
 > `0.3.0-rc.5-dsh.2` поддерживает DSH `latest` `0.3.0-rc.4` и `next`
-> `0.3.0-rc.5` (engines/peers `>=0.3.0-rc.4 <=0.3.0-rc.5`). Проверены:
+> `0.3.0-rc.5` (engines/peers `0.3.0-rc.4 || 0.3.0-rc.5`). Проверены:
 > handshake с Codex `0.166.0` и загрузка композиции в изолированных DSH
-> `0.3.0-rc.4`/`0.3.0-rc.5`; live-модельный turn выполнен на DSH `0.3.0-rc.4` (`subagent_codex` → `LIVE-OK`), на `rc.5` ещё не выполнялся.
+> `0.3.0-rc.4`/`0.3.0-rc.5`; live-инструмент профиля на DSH `0.3.0-rc.4` вернул `LIVE-OK`, но был перенаправлен профилем на `codex-subscription-subagent`; live-turn через собственный провайдер форка ещё не выполнялся.
 > Последний опубликованный релиз для DSH `0.2.2-rc.5` —
 > `0.2.2-rc.5-dsh.4` (ветка `main`).
 Один и тот же провайдер одноразовых Codex-субагентов (`subagent_codex`) поверх
@@ -40,7 +40,7 @@ master GitHub-репозитория — тоже.
 | 1 | `dependencies.@openai/codex`: `0.153.4` → **`0.166.0`** (exact pin) | `package.json` |
 | 2 | Новые необязательные опции экземпляра провайдера: `codexPackage`, `codexBin`, `command`, `reasoningEffort` | `src/run.ts`, `src/index.ts`, `lib/index.js` |
 | 3 | Пакет называется `dsh-subagent-codex-next`; `name`-экспорт и id строк слоя получили суффикс `-next`, чтобы жить рядом с upstream | `package.json`, `cordis.patch.yml`, `lib/index.js` |
-| 4 | Пакет поддерживает DSH `0.3.0-rc.4` и `0.3.0-rc.5`: deps/peers/engines — `>=0.3.0-rc.4 <=0.3.0-rc.5` (ветка `next`) | `package.json` |
+| 4 | Пакет поддерживает DSH `0.3.0-rc.4` и `0.3.0-rc.5`: deps/peers/engines — `0.3.0-rc.4 || 0.3.0-rc.5` (ветка `next`) | `package.json` |
 | 5 | Добавлены интеграционные probe'ы `scripts/probe-app-server.mjs` и `scripts/probe-model-catalog.mjs` | `scripts/` |
 | 6 | В репозиторий положен TypeScript-исходник upstream (rc.5) с теми же правками; `lib/index.js` — собранный артефакт | `src/`, `lib/` |
 
@@ -199,7 +199,7 @@ DSH `0.2.2-rc.5`; она остаётся актуальной для ветки
 
 > **Версия хоста.** В ветке `next` артефакт `0.3.0-rc.5-dsh.2` поддерживает
 > DSH **0.3.0-rc.4** (`latest`) и **0.3.0-rc.5** (`next`) через диапазон
-> engines/peers `>=0.3.0-rc.4 <=0.3.0-rc.5`. Опубликованный артефакт
+> engines/peers `0.3.0-rc.4 || 0.3.0-rc.5`. Опубликованный артефакт
 > `0.2.2-rc.5-dsh.4` остаётся для DSH **0.2.2-rc.5**.
 
 ### 0. Готовый tarball из GitHub Release (рекомендуется)
