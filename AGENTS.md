@@ -101,10 +101,12 @@
 
 Публичный форк Codex-провайдера субагентов для DeepSeek Harness (DSH).
 Пакет [`dsh-subagent-codex-next`](packages/dsh-subagent-codex-next/) —
-это `@deepseek-ai/dsh-subagent-codex@0.2.2-rc.5` с заменённым Codex-payload:
+это форк `@deepseek-ai/dsh-subagent-codex` с заменённым Codex-payload:
 вместо `@openai/codex@0.153.4` (ломается на `gpt-6.x`) используется
-`0.166.0`. Протокольный адаптер upstream не менялся; добавлены опции
-`codexPackage`, `codexBin`, `command`.
+`0.166.0`. На ветке `next` актуальный кандидат — `0.4.0-rc.1-dsh.1` для DSH
+`0.4.0-rc.1`; на `main` опубликован `0.3.0-rc.5-dsh.2` для DSH
+`0.3.0-rc.4 || 0.3.0-rc.5`. Протокольный адаптер upstream не менялся;
+добавлены опции `codexPackage`, `codexBin`, `command`, `reasoningEffort`.
 
 Любое изменение пакета должно сохранять это свойство: **Codex-адаптер
 (JSON-RPC) остаётся upstream-кодом**, меняются только pin, конфигурация и

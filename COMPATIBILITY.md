@@ -4,13 +4,40 @@
 `dsh-subagent-codex-next`. «Заявленная совместимость» (`engines.dsh`, peer
 ranges) — это диапазон, а не доказательство; доказательства перечислены ниже.
 
-Обновлено: 2026-12-25 (ветка `next`, DSH 0.3.0-rc.4 + rc.5); историческая матрица DSH 0.2.2-rc.5 — от 2026-11-29.
+Обновлено: 2026-12-29 (ветка `next`, DSH 0.4.0-rc.1); исторические матрицы 0.3.0-rc.4/rc.5 и 0.2.2-rc.5 сохранены ниже.
 
-## Ветка `next`: DSH 0.3.0-rc.4 (latest) и 0.3.0-rc.5 (next) (2026-12-25)
+## Ветка `next`: DSH 0.4.0-rc.1 (latest и next) (2026-12-29)
 
 > Статус: **кандидат**, не опубликован в npm. Машиночитаемая матрица —
-> [`compatibility.json`](compatibility.json); watcher — `tools/check-upstream-releases.mjs`,
-> ежедневный запуск в 10:00 MSK через DSH schedule.
+> [`compatibility.json`](compatibility.json); watcher — `tools/check-upstream-releases.mjs`.
+
+Текущий кандидат: `0.4.0-rc.1-dsh.1`, Codex `0.166.0`; engines/peers/deps exact
+`0.4.0-rc.1`, Cordis `~4.3.0`, schemastery `~3.21.0`.
+
+| Проверка | Окружение | Результат |
+|---|---|---|
+| Зависимости пакета | `npm install` в `packages/dsh-subagent-codex-next` | ✅ `@deepseek-ai/dsh-subagent@0.4.0-rc.1`, Cordis `4.3.0`, `@deepseek-ai/dsh-error@0.4.0-rc.1`, Codex `0.166.0` |
+| Handshake без модели | `probe-app-server.mjs --no-turn` | ✅ `outcome=handshake-only`, reported `gpt-6.1-sol/(native)` |
+| Композиция Host-строк | чистый изолированный DSH `0.4.0-rc.1`, профиль `test`, tarball `0.4.0-rc.1-dsh.1` | ✅ `subagent-codex-next` и `tool-subagent-codex-next` в `--dump-config` |
+| Загрузка Host-приложения | тот же профиль, web на свободном порту | ✅ сервер стартовал; ошибок/предупреждений плагина в выводе нет |
+| Live-модельный turn | — | ⏳ не выполнялся: живой сервер пока `0.3.0-rc.4`, для live-проверки нужен хост `0.4.0-rc.1` |
+| Публикация npm/GitHub Release | — | ⏳ не выполнялась |
+
+Ограничения кандидата:
+
+- `engines/peers` exact `0.4.0-rc.1`; `0.4.0-rc.2`, `0.4.0-alpha.3` и другие
+  версии не заявляются.
+- Официальный плагин `0.4.0-rc.1` по-прежнему пинит
+  `@openai/codex@0.153.4`; форк сохраняет Codex `0.166.0` и
+  `reasoningEffort`.
+- Исходники `src/index.ts`, `src/run.ts`, `src/wire.ts` upstream `0.4.0-rc.1`
+  совпадают с `0.3.0-rc.5`; изменились peers, Cordis и schemastery.
+
+## Историческая матрица: DSH 0.3.0-rc.4/rc.5 (2026-12-25; опубликован `0.3.0-rc.5-dsh.2`)
+
+> Исторический снимок на 2026-12-25; артефакт опубликован как
+> `0.3.0-rc.5-dsh.2` (npm `next`). Машиночитаемая матрица —
+> [`compatibility.json`](compatibility.json); watcher — `tools/check-upstream-releases.mjs`.
 
 Цель ветки — поддерживать одновременно `latest` DSH `0.3.0-rc.4` и `next` DSH
 `0.3.0-rc.5`. Текущий кандидат: `0.3.0-rc.5-dsh.2`, Codex `0.166.0`;
@@ -27,7 +54,7 @@ engines/peers: `0.3.0-rc.4 || 0.3.0-rc.5`.
 | Live-инструмент профиля на DSH `0.3.0-rc.4` | live Web-профиль, `subagent_codex` → «Reply exactly: LIVE-OK» | ✅ `LIVE-OK`; **важно:** профиль перенаправляет строку на `codex-subscription-subagent`, поэтому это не live-turn через собственный провайдер форка |
 | Live-модельный turn через собственный провайдер форка | DSH `0.3.0-rc.4`/`0.3.0-rc.5` | ⏳ не выполнялся: в профиле нет отдельной авторизации Codex; handshake и загрузка строк проверены |
 | Live-модельный turn на DSH `0.3.0-rc.5` | — | ⏳ не выполнялся |
-| Публикация npm/GitHub Release | — | ⏳ не выполнялась; сначала live-тест и ревью |
+| Публикация npm/GitHub Release | `v0.3.0-rc.5-dsh.2` | ✅ GitHub prerelease + npm `next` |
 
 Ограничения кандидата:
 
