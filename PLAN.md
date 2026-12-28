@@ -26,6 +26,11 @@
 > watcher — [compatibility.json](compatibility.json), [COMPATIBILITY.md](COMPATIBILITY.md);
 > watcher запускается ежедневно в 10:00 MSK через DSH schedule.
 
+> **Обновление 2026-12-29 (ветка `next`):** DSH `latest` и `next` перешли на
+> `0.4.0-rc.1`. Готовится кандидат `0.4.0-rc.1-dsh.1` (exact peers/engines
+> `0.4.0-rc.1`, Cordis `4.3.0`, schemastery `~3.21.0`, Codex `0.166.0`).
+> Предыдущий `0.3.0-rc.5-dsh.2` опубликован для DSH `0.3.0-rc.4 || 0.3.0-rc.5`.
+
 ---
 
 ## 1. Диагноз (подтверждено эмпирически)
