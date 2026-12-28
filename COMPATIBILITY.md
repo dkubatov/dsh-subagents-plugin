@@ -35,9 +35,9 @@ ranges) — это диапазон, а не доказательство; до�
 
 ## Историческая матрица: DSH 0.3.0-rc.4/rc.5 (2026-12-25; опубликован `0.3.0-rc.5-dsh.2`)
 
-> Статус: **кандидат**, не опубликован в npm. Машиночитаемая матрица —
-> [`compatibility.json`](compatibility.json); watcher — `tools/check-upstream-releases.mjs`,
-> ежедневный запуск в 10:00 MSK через DSH schedule.
+> Исторический снимок на 2026-12-25; артефакт опубликован как
+> `0.3.0-rc.5-dsh.2` (npm `next`). Машиночитаемая матрица —
+> [`compatibility.json`](compatibility.json); watcher — `tools/check-upstream-releases.mjs`.
 
 Цель ветки — поддерживать одновременно `latest` DSH `0.3.0-rc.4` и `next` DSH
 `0.3.0-rc.5`. Текущий кандидат: `0.3.0-rc.5-dsh.2`, Codex `0.166.0`;
@@ -54,7 +54,7 @@ engines/peers: `0.3.0-rc.4 || 0.3.0-rc.5`.
 | Live-инструмент профиля на DSH `0.3.0-rc.4` | live Web-профиль, `subagent_codex` → «Reply exactly: LIVE-OK» | ✅ `LIVE-OK`; **важно:** профиль перенаправляет строку на `codex-subscription-subagent`, поэтому это не live-turn через собственный провайдер форка |
 | Live-модельный turn через собственный провайдер форка | DSH `0.3.0-rc.4`/`0.3.0-rc.5` | ⏳ не выполнялся: в профиле нет отдельной авторизации Codex; handshake и загрузка строк проверены |
 | Live-модельный turn на DSH `0.3.0-rc.5` | — | ⏳ не выполнялся |
-| Публикация npm/GitHub Release | — | ⏳ не выполнялась; сначала live-тест и ревью |
+| Публикация npm/GitHub Release | `v0.3.0-rc.5-dsh.2` | ✅ GitHub prerelease + npm `next` |
 
 Ограничения кандидата:
 

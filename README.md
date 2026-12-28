@@ -37,8 +37,8 @@ release is `0.3.0-rc.5-dsh.2` for DSH `0.3.0-rc.4 || 0.3.0-rc.5`. See
 ### Installing the fork
 
 Package: [`packages/dsh-subagent-codex-next`](packages/dsh-subagent-codex-next/README.md),
-version `0.2.2-rc.5-dsh.4`, Codex `0.166.0` (exact pin), DSH `0.2.2-rc.5`
-(deps/peers are bound to that host version).
+version `0.3.0-rc.5-dsh.2`, Codex `0.166.0` (exact pin), DSH `0.3.0-rc.4 || 0.3.0-rc.5`
+(deps/peers use exactly those host versions).
 
 Starting with `dsh.4`, each provider instance accepts `reasoningEffort`
 (`low`, `medium`, `high`, `xhigh`, `max`, `ultra`; the available set depends on
@@ -49,12 +49,11 @@ and [COMPATIBILITY.md](COMPATIBILITY.md) for the model matrix and examples.
 
 Releases: <https://github.com/dkubatov/dsh-subagents-plugin/releases>
 
-- current release for DSH **0.2.2-rc.5** — `v0.2.2-rc.5-dsh.4`;
-- the previous release for DSH `0.2.2-rc.1` is kept as
-  [`v0.2.2-rc.1-dsh.1`](https://github.com/dkubatov/dsh-subagents-plugin/releases/tag/v0.2.2-rc.1-dsh.1).
+- current release for DSH **0.3.0-rc.4 || 0.3.0-rc.5** — `v0.3.0-rc.5-dsh.2`;
+- previous release for DSH `0.2.2-rc.5` — `v0.2.2-rc.5-dsh.4`; the older `v0.2.2-rc.1-dsh.1` is kept for the historical host.
 
 ```text
-https://github.com/dkubatov/dsh-subagents-plugin/releases/download/v0.2.2-rc.5-dsh.4/dsh-subagent-codex-next-0.2.2-rc.5-dsh.4.tgz
+https://github.com/dkubatov/dsh-subagents-plugin/releases/download/v0.3.0-rc.5-dsh.2/dsh-subagent-codex-next-0.3.0-rc.5-dsh.2.tgz
 ```
 
 #### 2. Install as a bundle with `plugin_manager`
@@ -62,7 +61,7 @@ https://github.com/dkubatov/dsh-subagents-plugin/releases/download/v0.2.2-rc.5-d
 ```json
 {
   "action": "install_bundle",
-  "target": "https://github.com/dkubatov/dsh-subagents-plugin/releases/download/v0.2.2-rc.5-dsh.4/dsh-subagent-codex-next-0.2.2-rc.5-dsh.4.tgz",
+  "target": "https://github.com/dkubatov/dsh-subagents-plugin/releases/download/v0.3.0-rc.5-dsh.2/dsh-subagent-codex-next-0.3.0-rc.5-dsh.2.tgz",
   "enabled": true
 }
 ```
@@ -176,7 +175,7 @@ The 'gpt-6-luna' model is not supported when using Codex with a ChatGPT account.
 ### Установка форка
 
 Пакет: [`packages/dsh-subagent-codex-next`](packages/dsh-subagent-codex-next/README.md),
-версия `0.2.2-rc.5-dsh.4`, Codex `0.166.0` (exact pin), DSH `0.2.2-rc.5` (deps/peers привязаны к этой версии хоста).
+версия `0.3.0-rc.5-dsh.2`, Codex `0.166.0` (exact pin), DSH `0.3.0-rc.4 || 0.3.0-rc.5` (deps/peers точно соответствуют этим версиям хоста).
 
 С `dsh.4` у каждого экземпляра провайдера можно задать `reasoningEffort`
 (`low`, `medium`, `high`, `xhigh`, `max`, `ultra` — набор зависит от модели).
@@ -188,12 +187,11 @@ The 'gpt-6-luna' model is not supported when using Codex with a ChatGPT account.
 
 Страница релизов: <https://github.com/dkubatov/dsh-subagents-plugin/releases>
 
-- актуальный релиз для DSH **0.2.2-rc.5** — `v0.2.2-rc.5-dsh.4`;
-- для DSH `0.2.2-rc.1` сохранён прежний релиз
-  [`v0.2.2-rc.1-dsh.1`](https://github.com/dkubatov/dsh-subagents-plugin/releases/tag/v0.2.2-rc.1-dsh.1).
+- актуальный релиз для DSH **0.3.0-rc.4 || 0.3.0-rc.5** — `v0.3.0-rc.5-dsh.2`;
+- предыдущий релиз для DSH `0.2.2-rc.5` — `v0.2.2-rc.5-dsh.4`; для исторического хоста `0.2.2-rc.1` сохранён `v0.2.2-rc.1-dsh.1`.
 
 ```text
-https://github.com/dkubatov/dsh-subagents-plugin/releases/download/v0.2.2-rc.5-dsh.4/dsh-subagent-codex-next-0.2.2-rc.5-dsh.4.tgz
+https://github.com/dkubatov/dsh-subagents-plugin/releases/download/v0.3.0-rc.5-dsh.2/dsh-subagent-codex-next-0.3.0-rc.5-dsh.2.tgz
 ```
 
 #### 2. Установить как bundle через `plugin_manager`
@@ -201,7 +199,7 @@ https://github.com/dkubatov/dsh-subagents-plugin/releases/download/v0.2.2-rc.5-d
 ```json
 {
   "action": "install_bundle",
-  "target": "https://github.com/dkubatov/dsh-subagents-plugin/releases/download/v0.2.2-rc.5-dsh.4/dsh-subagent-codex-next-0.2.2-rc.5-dsh.4.tgz",
+  "target": "https://github.com/dkubatov/dsh-subagents-plugin/releases/download/v0.3.0-rc.5-dsh.2/dsh-subagent-codex-next-0.3.0-rc.5-dsh.2.tgz",
   "enabled": true
 }
 ```

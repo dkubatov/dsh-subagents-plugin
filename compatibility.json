@@ -15,7 +15,7 @@
       "note": "Candidate on next branch for DSH latest and next (both 0.4.0-rc.1): deps/handshake/clean isolated composition+web boot verified; live and publication pending."
     },
     "published": {
-      "dsh": "0.3.0-rc.5",
+      "dsh": "0.3.0-rc.4 || 0.3.0-rc.5",
       "plugin": "0.3.0-rc.5-dsh.2",
       "status": "published",
       "note": "Published prerelease (npm next) for DSH 0.3.0-rc.4 and 0.3.0-rc.5."

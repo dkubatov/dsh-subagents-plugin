@@ -22,7 +22,7 @@
 > **Обновление 2026-12-25 (ветка `next`):** кандидат `0.3.0-rc.5-dsh.2`
 > поддерживает DSH `latest` `0.3.0-rc.4` и `next` `0.3.0-rc.5` (engines/peers
 > `0.3.0-rc.4 || 0.3.0-rc.5`). Проверены handshake и загрузка в изолированных
-> DSH rc.4/rc.5; live-инструмент профиля на rc.4 вернул `LIVE-OK` (перенаправлен на `codex-subscription-subagent`); live-turn через собственный провайдер форка ещё не выполнялся. Публикация не выполнялась. Матрица и
+> DSH rc.4/rc.5; live-инструмент профиля на rc.4 вернул `LIVE-OK` (перенаправлен на `codex-subscription-subagent`); live-turn через собственный провайдер форка ещё не выполнялся. Артефакт опубликован как `v0.3.0-rc.5-dsh.2` (npm `next`). Матрица и
 > watcher — [compatibility.json](compatibility.json), [COMPATIBILITY.md](COMPATIBILITY.md);
 > watcher запускается ежедневно в 10:00 MSK через DSH schedule.
 
