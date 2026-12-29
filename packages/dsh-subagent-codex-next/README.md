@@ -1,13 +1,13 @@
 # dsh-subagent-codex-next
 
-Форк `@deepseek-ai/dsh-subagent-codex@0.4.0-rc.1` для DeepSeek Harness (DSH) 0.4.0-rc.1 (`latest` и `next`).
+Форк `@deepseek-ai/dsh-subagent-codex@0.4.0-rc.2` для DeepSeek Harness (DSH) 0.4.0-rc.2 (`latest` и `next`).
 
 > **Ветка `next` (кандидат, ещё не опубликован в npm).** Версия
-> `0.4.0-rc.1-dsh.1` рассчитана на DSH `0.4.0-rc.1` (`latest` и `next`;
-> engines/peers exact `0.4.0-rc.1`). Проверены handshake с Codex `0.166.0` и
-> загрузка в изолированном DSH `0.4.0-rc.1`; live-проверка на 0.4 ещё не
+> `0.4.0-rc.2-dsh.1` рассчитана на DSH `0.4.0-rc.2` (`latest` и `next`;
+> engines/peers exact `0.4.0-rc.2`). Проверены handshake с Codex `0.166.0` и
+> загрузка в изолированном DSH `0.4.0-rc.2`; live-проверка на rc.2 ещё не
 > выполнялась. Последний опубликованный релиз —
-> `0.3.0-rc.5-dsh.2` (для DSH `0.3.0-rc.4 || 0.3.0-rc.5`).
+> `0.4.0-rc.1-dsh.1` (для DSH `0.4.0-rc.1`).
 Один и тот же провайдер одноразовых Codex-субагентов (`subagent_codex`) поверх
 официального `codex app-server --stdio`, но с современным Codex-payload и
 настраиваемым исполняемым файлом.
@@ -39,9 +39,9 @@ master GitHub-репозитория — тоже.
 | 1 | `dependencies.@openai/codex`: `0.153.4` → **`0.166.0`** (exact pin) | `package.json` |
 | 2 | Новые необязательные опции экземпляра провайдера: `codexPackage`, `codexBin`, `command`, `reasoningEffort` | `src/run.ts`, `src/index.ts`, `lib/index.js` |
 | 3 | Пакет называется `dsh-subagent-codex-next`; `name`-экспорт и id строк слоя получили суффикс `-next`, чтобы жить рядом с upstream | `package.json`, `cordis.patch.yml`, `lib/index.js` |
-| 4 | Пакет поддерживает DSH `0.4.0-rc.1`: deps/peers/engines exact `0.4.0-rc.1` (ветка `next`) | `package.json` |
+| 4 | Пакет поддерживает DSH `0.4.0-rc.2`: deps/peers/engines exact `0.4.0-rc.2` (ветка `next`) | `package.json` |
 | 5 | Добавлены интеграционные probe'ы `scripts/probe-app-server.mjs` и `scripts/probe-model-catalog.mjs` | `scripts/` |
-| 6 | В репозиторий положен TypeScript-исходник upstream (`0.4.0-rc.1`) с теми же правками; `lib/index.js` — собранный артефакт | `src/`, `lib/` |
+| 6 | В репозиторий положен TypeScript-исходник upstream (`0.4.0-rc.2`) с теми же правками; `lib/index.js` — собранный артефакт | `src/`, `lib/` |
 
 Wire-код (JSON-RPC, выбор ответа, approval-ответы, teardown) **не менялся** —
 только разрешение исполняемого файла и идентификаторы.
@@ -163,46 +163,47 @@ app-server с конфигурацией и пишет в лог провайд�
 
 ## Установка кандидата `next`
 
-Ветка `next` рассчитана на DSH `0.4.0-rc.1` (`latest` и `next`) и пока не имеет GitHub Release/npm
+Ветка `next` рассчитана на DSH `0.4.0-rc.2` (`latest` и `next`) и пока не имеет GitHub Release/npm
 артефакта. Для проверки в изолированном профиле:
 
 ```bash
 cd packages/dsh-subagent-codex-next
 npm pack --pack-destination .artifacts
-dsh plugin --profile <isolated-profile> add .artifacts/dsh-subagent-codex-next-0.4.0-rc.1-dsh.1.tgz
+dsh plugin --profile <isolated-profile> add .artifacts/dsh-subagent-codex-next-0.4.0-rc.2-dsh.1.tgz
 ```
 
 Перед установкой убедитесь, что в профиле нет старого несовместимого
 upstream-плагина Codex: `@deepseek-ai/dsh-tool-subagent` должен резолвиться
-в `0.4.0-rc.1`. Установка в живой профиль и публикация — только после
+в `0.4.0-rc.2`. Установка в живой профиль и публикация — только после
 live-проверки и независимого ревью.
 
-Ниже описана установка **последнего опубликованного** артефакта `0.3.0-rc.5-dsh.2` для
-DSH `0.3.0-rc.4 || 0.3.0-rc.5`.
+Ниже описана установка **последнего опубликованного** артефакта `0.4.0-rc.1-dsh.1` для
+DSH `0.4.0-rc.1`.
 
 ## Установка в профиль DSH
 
 > **Важное предусловие.** В профиле не должно оставаться старого
 > несовместимого upstream-плагина Codex: `@deepseek-ai/dsh-tool-subagent`
-> должен резолвиться в `0.3.0-rc.4` или `0.3.0-rc.5` (для `dsh.2`). Удалите
-> старый плагин через `remove_bundle` — форк его заменяет. Иначе строки
-> `tool-subagent` могут не активироваться. Подробности:
+> должен резолвиться в версию хоста, для которой ставится артефакт
+> (`0.4.0-rc.1` для опубликованного `dsh.1`, `0.4.0-rc.2` для кандидата).
+> Удалите старый плагин через `remove_bundle` — форк его заменяет. Иначе
+> строки `tool-subagent` могут не активироваться. Подробности:
 > `../../COMPATIBILITY.md`.
 
 Профиль: `<DSH_HOME>/profiles/<profile>`. Форк ставится как отдельный bundle; не оставляйте рядом старый несовместимый upstream-плагин.
 
-> **Версия хоста.** В ветке `next` артефакт `0.4.0-rc.1-dsh.1` привязан к
-> DSH **0.4.0-rc.1** (`latest` и `next`, deps/peers exact). Опубликованный
-> артефакт `0.3.0-rc.5-dsh.2` поддерживает DSH `0.3.0-rc.4 || 0.3.0-rc.5`.
+> **Версия хоста.** В ветке `next` артефакт `0.4.0-rc.2-dsh.1` привязан к
+> DSH **0.4.0-rc.2** (`latest` и `next`, deps/peers exact). Опубликованный
+> артефакт `0.4.0-rc.1-dsh.1` поддерживает DSH `0.4.0-rc.1`.
 
 ### 0. Готовый tarball из GitHub Release (рекомендуется)
 
-Релиз: <https://github.com/dkubatov/dsh-subagents-plugin/releases/tag/v0.3.0-rc.5-dsh.2>
+Релиз: <https://github.com/dkubatov/dsh-subagents-plugin/releases/tag/v0.4.0-rc.1-dsh.1>
 
 ```json
 {
   "action": "install_bundle",
-  "target": "https://github.com/dkubatov/dsh-subagents-plugin/releases/download/v0.3.0-rc.5-dsh.2/dsh-subagent-codex-next-0.3.0-rc.5-dsh.2.tgz",
+  "target": "https://github.com/dkubatov/dsh-subagents-plugin/releases/download/v0.4.0-rc.1-dsh.1/dsh-subagent-codex-next-0.4.0-rc.1-dsh.1.tgz",
   "enabled": true
 }
 ```
@@ -215,13 +216,13 @@ DSH `0.3.0-rc.4 || 0.3.0-rc.5`.
 ```powershell
 cd <workspace>\packages\dsh-subagent-codex-next
 npm pack --pack-destination .artifacts
-# .artifacts\dsh-subagent-codex-next-0.3.0-rc.5-dsh.2.tgz
+# .artifacts\dsh-subagent-codex-next-0.4.0-rc.1-dsh.1.tgz
 ```
 
 ### 2. Установить локальный tarball через `plugin_manager`
 
 ```json
-{"action":"install_bundle","target":"file:<workspace>\\packages\\dsh-subagent-codex-next\\.artifacts\\dsh-subagent-codex-next-0.3.0-rc.5-dsh.2.tgz","enabled":true}
+{"action":"install_bundle","target":"file:<workspace>\\packages\\dsh-subagent-codex-next\\.artifacts\\dsh-subagent-codex-next-0.4.0-rc.1-dsh.1.tgz","enabled":true}
 ```
 
 При установке pnpm поставит `@openai/codex@0.166.0` (пакет уже есть в
@@ -284,9 +285,9 @@ pnpm-store, если в профиле стоит `dsh-codex-subtask-cli` = alia
 ```
 
 При необходимости upstream ставится заново официальным способом — для DSH
-`0.3.0-rc.4 || 0.3.0-rc.5` версия `0.3.0-rc.4` или `0.3.0-rc.5` (старый
-несовместимый плагин ломает резолвинг `@deepseek-ai/dsh-tool-subagent`). Патч
-профиля — из бэкапа.
+`0.4.0-rc.1`/`0.4.0-rc.2` версия `0.4.0-rc.1` или `0.4.0-rc.2`
+(старый несовместимый плагин ломает резолвинг
+`@deepseek-ai/dsh-tool-subagent`). Патч профиля — из бэкапа.
 
 ## Проверка
 
