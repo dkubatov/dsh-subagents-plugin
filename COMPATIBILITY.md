@@ -4,9 +4,32 @@
 `dsh-subagent-codex-next`. «Заявленная совместимость» (`engines.dsh`, peer
 ranges) — это диапазон, а не доказательство; доказательства перечислены ниже.
 
-Обновлено: 2026-12-29 (ветка `next`, DSH 0.4.0-rc.1); исторические матрицы 0.3.0-rc.4/rc.5 и 0.2.2-rc.5 сохранены ниже.
+Обновлено: 2026-12-29 (ветка `next`, DSH 0.4.0-rc.2); исторические матрицы 0.4.0-rc.1, 0.3.0-rc.4/rc.5 и 0.2.2-rc.5 сохранены ниже.
 
-## Ветка `next`: DSH 0.4.0-rc.1 (latest и next) (2026-12-29)
+## Ветка `next`: DSH 0.4.0-rc.2 (latest и next) (2026-12-29)
+
+> Статус: **кандидат**, не опубликован в npm. Машиночитаемая матрица —
+> [`compatibility.json`](compatibility.json); watcher — `tools/check-upstream-releases.mjs`.
+
+Текущий кандидат: `0.4.0-rc.2-dsh.1`, Codex `0.166.0`; engines/peers/deps exact
+`0.4.0-rc.2`, Cordis `~4.3.0`, schemastery `~3.21.0`.
+
+| Проверка | Окружение | Результат |
+|---|---|---|
+| Зависимости пакета | `npm install` в `packages/dsh-subagent-codex-next` | ✅ `@deepseek-ai/dsh-subagent@0.4.0-rc.2`, Cordis `4.3.0`, `@deepseek-ai/dsh-error@0.4.0-rc.2`, Codex `0.166.0` |
+| Handshake без модели | `probe-app-server.mjs --no-turn` | ✅ `outcome=handshake-only`, reported `gpt-6.1-sol/(native)` |
+| Композиция Host-строк | чистый изолированный DSH `0.4.0-rc.2`, профиль `test`, tarball `0.4.0-rc.2-dsh.1` | ✅ `subagent-codex-next` и `tool-subagent-codex-next` в `--dump-config` |
+| Загрузка Host-приложения | тот же профиль, web на свободном порту | ✅ сервер стартовал; ошибок/предупреждений плагина нет |
+| Установка в живой профиль | DSH `0.4.0-rc.2`, `dsh plugin add` | ✅ `dsh-subagent-codex-next@0.4.0-rc.2-dsh.1` установлен; строки плагина в композиции |
+| Live-модельный turn через собственный провайдер форка | DSH `0.4.0-rc.2` | ⏳ текущая сессия не перечитала новый каталог инструментов; для live-turn нужен новый процесс/сессия DSH |
+| Публикация npm/GitHub Release | — | ⏳ не выполнялась |
+
+Ограничения кандидата:
+
+- `engines/peers` exact `0.4.0-rc.2`; `0.4.0-rc.1`, `0.4.0`, `0.4.1-alpha.1` не заявляются.
+- Официальный плагин `0.4.0-rc.2` по-прежнему пинит `@openai/codex@0.153.4`; форк сохраняет Codex `0.166.0` и `reasoningEffort`.
+
+## Историческая матрица: DSH 0.4.0-rc.1 (2026-12-29; опубликован `0.4.0-rc.1-dsh.1`)
 
 > Статус: **кандидат**, не опубликован в npm. Машиночитаемая матрица —
 > [`compatibility.json`](compatibility.json); watcher — `tools/check-upstream-releases.mjs`.

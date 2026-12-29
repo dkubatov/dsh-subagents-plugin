@@ -3,18 +3,24 @@
   "updatedAt": "2026-12-29",
   "channels": {
     "latest": {
-      "dsh": "0.4.0-rc.1",
-      "plugin": "0.4.0-rc.1-dsh.1",
+      "dsh": "0.4.0-rc.2",
+      "plugin": "0.4.0-rc.2-dsh.1",
       "status": "candidate",
-      "note": "Candidate on next branch for DSH latest and next (both 0.4.0-rc.1): deps/handshake/clean isolated composition+web boot verified; live and publication pending."
+      "note": "Candidate on next branch for DSH latest and next (both 0.4.0-rc.2): deps/handshake/clean isolated composition+web boot and live-profile install verified; live model turn and publication pending."
     },
     "next": {
-      "dsh": "0.4.0-rc.1",
-      "plugin": "0.4.0-rc.1-dsh.1",
+      "dsh": "0.4.0-rc.2",
+      "plugin": "0.4.0-rc.2-dsh.1",
       "status": "candidate",
-      "note": "Candidate on next branch for DSH latest and next (both 0.4.0-rc.1): deps/handshake/clean isolated composition+web boot verified; live and publication pending."
+      "note": "Candidate on next branch for DSH latest and next (both 0.4.0-rc.2): deps/handshake/clean isolated composition+web boot and live-profile install verified; live model turn and publication pending."
     },
     "published": {
+      "dsh": "0.4.0-rc.1",
+      "plugin": "0.4.0-rc.1-dsh.1",
+      "status": "published",
+      "note": "Published prerelease (npm next) for DSH 0.4.0-rc.1."
+    },
+    "previous": {
       "dsh": "0.3.0-rc.4 || 0.3.0-rc.5",
       "plugin": "0.3.0-rc.5-dsh.2",
       "status": "published",
@@ -32,18 +38,18 @@
     "dsh": {
       "package": "@deepseek-ai/dsh",
       "distTags": {
-        "latest": "0.4.0-rc.1",
-        "next": "0.4.0-rc.1",
-        "alpha": "0.4.0-alpha.3",
+        "latest": "0.4.0-rc.2",
+        "next": "0.4.0-rc.2",
+        "alpha": "0.4.1-alpha.1",
         "stage": "0.0.0-stage.1"
       }
     },
     "upstreamPlugin": {
       "package": "@deepseek-ai/dsh-subagent-codex",
       "distTags": {
-        "latest": "0.4.0-rc.1",
-        "next": "0.4.0-rc.1",
-        "alpha": "0.4.0-alpha.3",
+        "latest": "0.4.0-rc.2",
+        "next": "0.4.0-rc.2",
+        "alpha": "0.4.1-alpha.1",
         "stage": "0.0.0-stage.1"
       }
     }
