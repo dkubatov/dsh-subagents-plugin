@@ -71,13 +71,14 @@ https://github.com/dkubatov/dsh-subagents-plugin/releases/download/v0.4.0-rc.1-d
 Or locally, if the tarball is already on disk:
 `"target": "file:<path-to-tarball>"`.
 
-Before installing, remove the incompatible upstream plugin
-`@deepseek-ai/dsh-subagent-codex@0.2.2-rc.1` from the profile
-(`plugin_manager` → `remove_bundle`): its dependency
-`@deepseek-ai/dsh-tool-subagent@0.2.2-rc.1` shadows the rc.5 package and
-prevents every delegation tool from mounting. After installing the fork the
-tools are usually picked up live (HMR); if they are missing, fully restart DSH.
-Detailed instructions and rollback: [fork README](packages/dsh-subagent-codex-next/README.md#установка-в-профиль-dsh).
+Before installing, remove any incompatible upstream Codex plugin from the
+profile (`plugin_manager` → `remove_bundle`) so that
+`@deepseek-ai/dsh-tool-subagent` resolves to the running DSH version:
+`0.4.0-rc.1` for the published `dsh.1`, or `0.4.0-rc.2` for the candidate.
+A stale package can shadow the host package and prevent delegation tools from
+mounting. After installing the fork the tools are usually picked up live
+(HMR); if they are missing, fully restart DSH. Detailed instructions and
+rollback: [fork README](packages/dsh-subagent-codex-next/README.md#установка-в-профиль-dsh).
 
 #### Rebuilding the tarball from source
 
@@ -211,11 +212,12 @@ https://github.com/dkubatov/dsh-subagents-plugin/releases/download/v0.4.0-rc.1-d
 `"target": "file:<path-to-tarball>"`.
 
 Перед установкой удалите из профиля несовместимый upstream-плагин
-`@deepseek-ai/dsh-subagent-codex@0.2.2-rc.1` (`plugin_manager` → `remove_bundle`):
-его зависимость `@deepseek-ai/dsh-tool-subagent@0.2.2-rc.1` затеняет rc.5-пакет
-и не даёт смонтироваться ни одному инструменту делегирования. После установки
-форка инструменты обычно подхватываются live (HMR); если их нет — полностью
-перезапустите DSH. Подробная инструкция и откат —
+(`plugin_manager` → `remove_bundle`), чтобы `@deepseek-ai/dsh-tool-subagent`
+резолвился в версию установленного DSH: `0.4.0-rc.1` для опубликованного
+`dsh.1` или `0.4.0-rc.2` для кандидата. Устаревший пакет может затенять
+хост-пакет и не давать смонтироваться инструментам делегирования. После
+установки форка инструменты обычно подхватываются live (HMR); если их нет —
+полностью перезапустите DSH. Подробная инструкция и откат —
 [README форка](packages/dsh-subagent-codex-next/README.md#установка-в-профиль-dsh).
 
 #### Пересборка tarball из исходников

@@ -31,7 +31,8 @@ ranges) — это диапазон, а не доказательство; до�
 
 ## Историческая матрица: DSH 0.4.0-rc.1 (2026-12-29; опубликован `0.4.0-rc.1-dsh.1`)
 
-> Статус: **кандидат**, не опубликован в npm. Машиночитаемая матрица —
+> Исторический снимок на 2026-12-29; артефакт опубликован как
+> `0.4.0-rc.1-dsh.1` (npm `next`). Машиночитаемая матрица —
 > [`compatibility.json`](compatibility.json); watcher — `tools/check-upstream-releases.mjs`.
 
 Текущий кандидат: `0.4.0-rc.1-dsh.1`, Codex `0.166.0`; engines/peers/deps exact
@@ -43,8 +44,8 @@ ranges) — это диапазон, а не доказательство; до�
 | Handshake без модели | `probe-app-server.mjs --no-turn` | ✅ `outcome=handshake-only`, reported `gpt-6.1-sol/(native)` |
 | Композиция Host-строк | чистый изолированный DSH `0.4.0-rc.1`, профиль `test`, tarball `0.4.0-rc.1-dsh.1` | ✅ `subagent-codex-next` и `tool-subagent-codex-next` в `--dump-config` |
 | Загрузка Host-приложения | тот же профиль, web на свободном порту | ✅ сервер стартовал; ошибок/предупреждений плагина в выводе нет |
-| Live-модельный turn | — | ⏳ не выполнялся: живой сервер пока `0.3.0-rc.4`, для live-проверки нужен хост `0.4.0-rc.1` |
-| Публикация npm/GitHub Release | — | ⏳ не выполнялась |
+| Live-модельный turn | — | ⏳ не выполнялся на момент снимка |
+| Публикация npm/GitHub Release | `v0.4.0-rc.1-dsh.1` | ✅ GitHub prerelease + npm `next` |
 
 Ограничения кандидата:
 
